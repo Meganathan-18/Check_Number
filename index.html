@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dummy</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #6dd5ed, #2193b0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: rgb(240, 232, 232);
+            width: 400px;
+            padding: 30px;
+            border: 2px solid #333;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        h3 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #2193b0;
+        }
+        h4 {
+            color: #444;
+            margin-bottom: 20px;
+        }
+        input {
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #2193b0;
+            border-radius: 20px;
+            outline: none;
+            width: 200px;
+            text-align: center;
+        }
+        button {
+            padding: 10px 20px;
+            margin-left: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+            background: #2193b0;  
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #176d82;
+            transform: scale(1.05);
+        }
+        #result {
+            font-size: 18px;
+            margin-top: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+        #score {
+            font-size: 18px;
+            margin-top: 10px;
+            background: #2193b0;
+            color: white;
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 4px;
+        }
+        #hello {
+            text-align: center;
+            color: rgb(209, 17, 17);
+            font-family: 'Courier New', Courier, monospace;
+            margin-bottom: 30px;
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+    <h3 id ="hello">HELLO BUDDY !!</h3>
+    <div class="container">
+       
+        <h4>Check your luck</h4>
+
+        <input id="CheckLuck" placeholder="Enter your lucky number" />
+        <button onclick="checkLuck()">Check</button>
+        <p id="result">right / wrong</p>
+        <p id="score">Score : 0</p>
+    </div>
+
+    <script>
+        var score = 0;
+        var guessNumber = document.getElementById("CheckLuck");
+        var result = document.getElementById("result");
+        var scoreDisplay = document.getElementById("score");
+
+        var randomNumber = Math.floor(Math.random() * 10) + 1;
+
+        function checkLuck() {
+            var userNumber = Number(guessNumber.value);
+
+            if (userNumber === randomNumber) {
+                result.innerText = "🎉 You are lucky!!";
+                score++;
+            } else {
+                result.innerText = "❌ Try again!!";
+                score--;
+                alert("The correct number was " + randomNumber);
+            }
+
+            scoreDisplay.innerText = "Score : " + score;
+            randomNumber = Math.floor(Math.random() * 10) + 1;
+            guessNumber.value = "";
+        }
+    </script>
+</body>
+</html>
